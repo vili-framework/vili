@@ -4,7 +4,7 @@
  */
 
 .k-page.site > .k-col {
-  max-width: 1024px;
+  max-width: 1120px;
 }
 .k-page.site :where(p, li) {
   max-width: 40rem;
@@ -222,6 +222,44 @@
   font-weight: var(--k-weight-strong);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+#player .k-switcher.across > .k-switch {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--k-space-3);
+}
+#player .k-switch-item {
+  padding: 14px 18px;
+  gap: var(--k-space-4);
+  min-width: 0;
+}
+#player .k-switch-words {
+  min-width: 0;
+}
+#player .k-switch-label {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+#player .k-switch-line {
+  white-space: nowrap;
+}
+@media (max-width: 1060px) {
+  #player .k-switcher.across > .k-switch {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: var(--k-space-2);
+  }
+  #player .k-switch-item {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding: 12px 18px;
+  }
+  #player .k-switch-icon,
+  #player .k-switch-line {
+    display: block;
+  }
 }
 #player .k-switch-pane {
   aspect-ratio: auto;

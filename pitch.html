@@ -597,7 +597,7 @@
 <p><strong>Apps where people and AI characters act together. Open source, with no backend to write.</strong></p>
 <hr />
 <h2 id="vili-on-one-page">Vili on one page</h2>
-<p><strong>Vili</strong> is an open-source framework (Apache-2.0) for building apps in which people and AI characters talk, decide, and work together. It provides the runtime, SDK, compiler, and <code>vili</code> CLI that turn a small folder of declarations and TypeScript into a complete application — usable in a browser, in a terminal, or directly by another program.</p>
+<p><strong>Vili</strong> is an open-source framework (Apache-2.0) for building apps in which people and AI characters talk, decide, and work together. It provides the runtime, SDK, compiler, and <code>vili</code> CLI that turn a predictable project of declarations and TypeScript and JavaScript modules — of any size and complexity — into a complete application, usable in a browser, in a terminal, or directly by another program.</p>
 <p>Three qualities set Vili apart:</p>
 <ul>
 <li><strong>Shared rooms where people and AI characters collaborate.</strong> One person or several share a room alongside one or more AI characters, by text or by voice, each person on their own device. Turn-taking, explicit human approvals, and full revision history are built into the runtime rather than stitched together per app.</li>
@@ -617,7 +617,7 @@
 <p>Existing tools leave a clear gap between two worlds. <strong>Agent frameworks</strong> orchestrate server-side pipelines and tool loops, but do not give people shared client-side rooms, durable revisioned state, or multi-device UX. <strong>Sync frameworks</strong> replicate data across devices, but have no concept of AI characters, conversation flows, voice, or human-in-the-loop write reconciliation. Vili brings both halves together in one coherent model.</p>
 <hr />
 <h2 id="how-a-vili-app-works">How a Vili app works</h2>
-<p>A Vili app is a single self-contained project: YAML declarations, Markdown prompts and personas, and ordinary TypeScript or JavaScript modules. Nothing of Vili stands outside an app as a mandatory platform host; <code>vili build</code> compiles standalone Node (<code>dist/app.mjs</code>) and static web (<code>dist/web/</code>) bundles that run anywhere.</p>
+<p>A Vili app is a single self-contained project with a predictable layout: YAML declarations, Markdown prompts and personas, and TypeScript and JavaScript modules of any size — scaling cleanly from a focused single-purpose tool to a complex strategy game like <em>The War Room</em>. Nothing of Vili stands outside an app as a mandatory platform host; <code>vili build</code> compiles standalone Node (<code>dist/app.mjs</code>) and static web (<code>dist/web/</code>) bundles that run anywhere.</p>
 <div class="pitch-diagram">
   <div class="pitch-diagram-title">Anatomy of a Vili app</div>
   <div class="pitch-diagram-grid">
@@ -644,7 +644,7 @@
 </div>
 <p>What every author gets out of the box without writing backend infrastructure:</p>
 <ul>
-<li><strong>Programmable multi-character conversations.</strong> A conversation can include one person or several alongside multiple AI <em>actors</em>. Each actor is defined by a model and persona (with its own voice), by custom TypeScript code, or by both. Plain code defines the <em>flow</em> — a 1-on-1 chat, a group room, a moderated blind panel, a multi-round scored debate, or an AI game master running a table.</li>
+<li><strong>Programmable multi-character conversations.</strong> A conversation can include one person or several alongside multiple AI <em>actors</em>. Each actor is defined by a model and persona (with its own voice), by custom TypeScript or JavaScript code, or by both. Plain code defines the <em>flow</em> — a 1-on-1 chat, a group room, a moderated blind panel, a multi-round scored debate, or an AI game master running a table.</li>
 <li><strong>Explicit approvals and crash-safe external actions.</strong> Every change to shared state or external APIs flows through typed <em>operations</em> and declared <em>service adapters</em> (supporting API keys, HMAC signing, and PKCE/Device OAuth). Operations that modify important state or external services pause for explicit human approval, journal outbound writes before execution, and reconcile uncertain outcomes if a connection drops mid-flight.</li>
 <li><strong>Structured data with revision history.</strong> App data lives in <em>topics</em> whose fields are validated against schemas and automatically versioned, letting people inspect past states and roll back changes across weeks of work.</li>
 <li><strong>Together, encrypted end to end.</strong> Any topic enabled for sharing generates a self-contained invitation token. Guests join from their own devices with zero account signup and zero model cost; traffic between devices is encrypted end to end over a stateless WebSocket room relay.</li>
@@ -661,7 +661,7 @@
     <div class="pitch-diagram-pane">
       <strong>Vili · Open-Source Framework (Apache-2.0)</strong>
       <ul>
-        <li>Engine, TypeScript SDK, compiler, and <code>vili</code> CLI</li>
+        <li>Engine, TypeScript &amp; JavaScript SDK, compiler, and <code>vili</code> CLI</li>
         <li>Full public specification and conformance suite</li>
         <li>Standalone browser, Node, terminal, and MCP builds</li>
         <li>Self-hostable E2EE room relay &amp; prompt server (<code>vili serve</code>)</li>
@@ -699,8 +699,8 @@
 <p>Players command at whatever altitude they choose: direct unit movements, spoken tactical orders, or standing instructions to officers who assess threats, debate options, and propose counter-moves. Two players face each other from their own devices via an invitation link while spectators watch, and completed matches can be replayed from their recordings. <em>The War Room</em> serves as our flagship technical showcase for developers — combining real-time simulation, multi-actor seats, voice, and multiplayer in a single Vili project.</p>
 <p><em>Status: Alpha in development · Dedicated website coming soon.</em></p>
 <h3 id="3-errands-online-chores-and-scheduled-tasks">3. Errands: online chores and scheduled tasks</h3>
-<p><em>Errands</em> connects to outside services and websites on a person's behalf, presents a concrete plan of what it intends to do, and executes writes only after explicit human approval — never ordering, paying, or mutating external state silently.</p>
-<p>Paired with server-hosted runs, <em>Errands</em> also demonstrates bounded background work while the user is away: scanning housing listings against personal criteria, watching market movements, or compiling job shortlists on a recurring schedule under strict per-run and daily dollar caps, concluding in an interactive report. We build <em>Errands</em> as an open reference architecture so developers can see how trustworthy agentic workflows fit natively on Vili.</p>
+<p><em>Errands</em> handles everyday online tasks across websites and external services on a person's behalf — ordering food or groceries, booking appointments or travel, comparing products, or completing routine forms. It presents a clear plan of what it intends to do and executes writes only after explicit human approval, never ordering, booking, or paying silently.</p>
+<p>Paired with server-hosted runs, <em>Errands</em> also runs recurring tasks on a schedule while the user is away: conducting market and price research, searching and filtering job openings worth applying to, scanning apartment or home listings against personal criteria, or watching availability and restocks under strict per-run and daily dollar caps — concluding in an interactive report you can ask follow-up questions about. We build <em>Errands</em> as an open reference architecture so developers can see how trustworthy agentic workflows fit natively on Vili.</p>
 <p><em>Status: Reference app in development.</em></p>
 <h3 id="4-the-professional-persistent-rooms-for-clients">4. The Professional: persistent rooms for clients</h3>
 <p>Built for independent professionals — language tutors, trainers, coaches, and advisors — <em>The Professional</em> adapts to a practitioner's own methodology through data rather than custom code. It combines three connected spaces:</p>
@@ -714,7 +714,7 @@
 <h3 id="5-studio-describe-an-app-and-build-it-live">5. Studio: describe an app and build it live</h3>
 <p>In <em>Studio</em>, anyone can describe an application in plain words, try it live beside the conversation as it takes shape, and accept or discard each iteration as a clean diff. Developers can connect Studio directly to a Git repository and work interchangeably between Studio in the browser and their own local editor and coding agent.</p>
 <p>Every project created in Studio is a standard, portable Vili app — runnable locally with <code>vili dev</code>, compilable to standalone bundles, or hostable with one click on Vili Cloud.</p>
-<p><em>Status: In development.</em></p>
+<p><em>Status: In development · Dedicated website coming soon.</em></p>
 <hr />
 <h2 id="two-horizons-vili-010-and-what-follows">Two horizons: Vili 0.1.0 and what follows</h2>
 <p>To ship a rock-solid foundation without ambiguity, we separated Vili's immediate open-source contract (<code>0.1.0</code>) from the server-hosted and cloud extensions that layer on top of it.</p>

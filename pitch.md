@@ -8,7 +8,7 @@
 
 ## Vili on one page
 
-**Vili** is an open-source framework (Apache-2.0) for building apps in which people and AI characters talk, decide, and work together. It provides the runtime, SDK, compiler, and `vili` CLI that turn a small folder of declarations and TypeScript into a complete application — usable in a browser, in a terminal, or directly by another program.
+**Vili** is an open-source framework (Apache-2.0) for building apps in which people and AI characters talk, decide, and work together. It provides the runtime, SDK, compiler, and `vili` CLI that turn a predictable project of declarations and TypeScript and JavaScript modules — of any size and complexity — into a complete application, usable in a browser, in a terminal, or directly by another program.
 
 Three qualities set Vili apart:
 
@@ -36,7 +36,7 @@ Existing tools leave a clear gap between two worlds. **Agent frameworks** orches
 
 ## How a Vili app works
 
-A Vili app is a single self-contained project: YAML declarations, Markdown prompts and personas, and ordinary TypeScript or JavaScript modules. Nothing of Vili stands outside an app as a mandatory platform host; `vili build` compiles standalone Node (`dist/app.mjs`) and static web (`dist/web/`) bundles that run anywhere.
+A Vili app is a single self-contained project with a predictable layout: YAML declarations, Markdown prompts and personas, and TypeScript and JavaScript modules of any size — scaling cleanly from a focused single-purpose tool to a complex strategy game like *The War Room*. Nothing of Vili stands outside an app as a mandatory platform host; `vili build` compiles standalone Node (`dist/app.mjs`) and static web (`dist/web/`) bundles that run anywhere.
 
 <div class="pitch-diagram">
   <div class="pitch-diagram-title">Anatomy of a Vili app</div>
@@ -65,7 +65,7 @@ A Vili app is a single self-contained project: YAML declarations, Markdown promp
 
 What every author gets out of the box without writing backend infrastructure:
 
-- **Programmable multi-character conversations.** A conversation can include one person or several alongside multiple AI *actors*. Each actor is defined by a model and persona (with its own voice), by custom TypeScript code, or by both. Plain code defines the *flow* — a 1-on-1 chat, a group room, a moderated blind panel, a multi-round scored debate, or an AI game master running a table.
+- **Programmable multi-character conversations.** A conversation can include one person or several alongside multiple AI *actors*. Each actor is defined by a model and persona (with its own voice), by custom TypeScript or JavaScript code, or by both. Plain code defines the *flow* — a 1-on-1 chat, a group room, a moderated blind panel, a multi-round scored debate, or an AI game master running a table.
 - **Explicit approvals and crash-safe external actions.** Every change to shared state or external APIs flows through typed *operations* and declared *service adapters* (supporting API keys, HMAC signing, and PKCE/Device OAuth). Operations that modify important state or external services pause for explicit human approval, journal outbound writes before execution, and reconcile uncertain outcomes if a connection drops mid-flight.
 - **Structured data with revision history.** App data lives in *topics* whose fields are validated against schemas and automatically versioned, letting people inspect past states and roll back changes across weeks of work.
 - **Together, encrypted end to end.** Any topic enabled for sharing generates a self-contained invitation token. Guests join from their own devices with zero account signup and zero model cost; traffic between devices is encrypted end to end over a stateless WebSocket room relay.
@@ -85,7 +85,7 @@ Every application is built on **Vili**. **Vili Cloud** is an optional service la
     <div class="pitch-diagram-pane">
       <strong>Vili · Open-Source Framework (Apache-2.0)</strong>
       <ul>
-        <li>Engine, TypeScript SDK, compiler, and <code>vili</code> CLI</li>
+        <li>Engine, TypeScript &amp; JavaScript SDK, compiler, and <code>vili</code> CLI</li>
         <li>Full public specification and conformance suite</li>
         <li>Standalone browser, Node, terminal, and MCP builds</li>
         <li>Self-hostable E2EE room relay &amp; prompt server (<code>vili serve</code>)</li>
@@ -137,9 +137,9 @@ Players command at whatever altitude they choose: direct unit movements, spoken 
 
 ### 3. Errands: online chores and scheduled tasks
 
-*Errands* connects to outside services and websites on a person's behalf, presents a concrete plan of what it intends to do, and executes writes only after explicit human approval — never ordering, paying, or mutating external state silently.
+*Errands* handles everyday online tasks across websites and external services on a person's behalf — ordering food or groceries, booking appointments or travel, comparing products, or completing routine forms. It presents a clear plan of what it intends to do and executes writes only after explicit human approval, never ordering, booking, or paying silently.
 
-Paired with server-hosted runs, *Errands* also demonstrates bounded background work while the user is away: scanning housing listings against personal criteria, watching market movements, or compiling job shortlists on a recurring schedule under strict per-run and daily dollar caps, concluding in an interactive report. We build *Errands* as an open reference architecture so developers can see how trustworthy agentic workflows fit natively on Vili.
+Paired with server-hosted runs, *Errands* also runs recurring tasks on a schedule while the user is away: conducting market and price research, searching and filtering job openings worth applying to, scanning apartment or home listings against personal criteria, or watching availability and restocks under strict per-run and daily dollar caps — concluding in an interactive report you can ask follow-up questions about. We build *Errands* as an open reference architecture so developers can see how trustworthy agentic workflows fit natively on Vili.
 
 *Status: Reference app in development.*
 
@@ -161,7 +161,7 @@ In *Studio*, anyone can describe an application in plain words, try it live besi
 
 Every project created in Studio is a standard, portable Vili app — runnable locally with `vili dev`, compilable to standalone bundles, or hostable with one click on Vili Cloud.
 
-*Status: In development.*
+*Status: In development · Dedicated website coming soon.*
 
 ---
 
