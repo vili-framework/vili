@@ -1,18 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <style>
-    .tile { fill: #e8edff; }
-    .left { stroke: #3b5bdb; }
-    .right { stroke: #1f2328; }
-    .dot { fill: #3b5bdb; }
-    @media (prefers-color-scheme: dark) {
-      .tile { fill: #1e2640; }
-      .left { stroke: #8ea4ff; }
-      .right { stroke: #e9e7e3; }
-      .dot { fill: #8ea4ff; }
-    }
-  </style>
-  <rect class="tile" x="2" y="2" width="44" height="44" rx="12"/>
-  <path class="left" d="M13 14 L24 35" fill="none" stroke-width="4.5" stroke-linecap="round"/>
-  <path class="right" d="M35 14 L24 35" fill="none" stroke-width="4.5" stroke-linecap="round"/>
-  <circle class="dot" cx="35" cy="14" r="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#232634"/>
+      <stop offset="100%" stop-color="#151720"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+  <path d="M 149 152 L 256 366 L 312 254" fill="none" stroke="#f5f6f8" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="361" cy="155" r="32" fill="#748ffc"/>
 </svg>
