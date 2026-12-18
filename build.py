@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a standalone static HTML site from README.md with a fixed left TOC."""
+"""Build a standalone static HTML site from README.md with a fixed right TOC."""
 
 from html import escape
 from pathlib import Path
@@ -116,11 +116,11 @@ TEMPLATE = """<!DOCTYPE html>
       -webkit-font-smoothing: antialiased;
     }}
 
-    /* Left fixed Table of Contents */
+    /* Right fixed Table of Contents */
     .toc-sidebar {{
       position: fixed;
       top: 0;
-      left: 0;
+      right: 0;
       bottom: 0;
       width: var(--sidebar-width);
       background: var(--bg);
@@ -193,7 +193,7 @@ TEMPLATE = """<!DOCTYPE html>
 
     /* Main narrow centered content */
     .page-main {{
-      margin-left: var(--sidebar-width);
+      margin-right: var(--sidebar-width);
       padding: 40px 32px 96px 32px;
       min-height: 100vh;
     }}
@@ -331,7 +331,7 @@ TEMPLATE = """<!DOCTYPE html>
       display: none;
       position: fixed;
       top: 12px;
-      left: 12px;
+      right: 12px;
       z-index: 30;
       background: var(--bg);
       color: var(--text);
@@ -357,9 +357,9 @@ TEMPLATE = """<!DOCTYPE html>
       }}
 
       .toc-sidebar {{
-        transform: translateX(-100%);
+        transform: translateX(100%);
         transition: transform 0.2s ease;
-        border-right: 1px solid var(--border);
+        border-left: 1px solid var(--border);
         padding-top: 52px;
       }}
 
@@ -372,7 +372,7 @@ TEMPLATE = """<!DOCTYPE html>
       }}
 
       .page-main {{
-        margin-left: 0;
+        margin-right: 0;
         padding: 56px 20px 80px 20px;
       }}
 
