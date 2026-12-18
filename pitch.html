@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vili · Vision &amp; Partner Pitch</title>
+  <meta name="description" content="Apps where people and AI characters act together. Open source, with no backend to write.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --sidebar-width: 268px;
+      --content-width: 690px;
+      --bg: #ffffff;
+      --surface: #f8f9fb;
+      --text: #24292f;
+      --heading: #1f2328;
+      --text-muted: #57606a;
+      --link: #2b4acb;
+      --accent: #3b5bdb;
+      --accent-soft: #eef2ff;
+      --border: #eaecef;
+      --border-strong: #d0d7de;
+      --code-bg: #f6f8fa;
+      --toc-active-bg: #eef2ff;
+      --row-alt: #f9fafb;
+      --scroll-track: #f5f5f5;
+      --scroll-thumb: #c8ccd0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme='light']) {
+        --bg: #121316;
+        --surface: #191b20;
+        --text: #e3e5e8;
+        --heading: #f3f4f6;
+        --text-muted: #9aa1ac;
+        --link: #8ea4ff;
+        --accent: #8ea4ff;
+        --accent-soft: #1e2640;
+        --border: #262930;
+        --border-strong: #343842;
+        --code-bg: #1b1e24;
+        --toc-active-bg: #1e2640;
+        --row-alt: #16181d;
+        --scroll-track: #16181d;
+        --scroll-thumb: #383d47;
+      }
+    }
+
+    :root[data-theme='dark'] {
+      color-scheme: dark;
+      --bg: #121316;
+      --surface: #191b20;
+      --text: #e3e5e8;
+      --heading: #f3f4f6;
+      --text-muted: #9aa1ac;
+      --link: #8ea4ff;
+      --accent: #8ea4ff;
+      --accent-soft: #1e2640;
+      --border: #262930;
+      --border-strong: #343842;
+      --code-bg: #1b1e24;
+      --toc-active-bg: #1e2640;
+      --row-alt: #16181d;
+      --scroll-track: #16181d;
+      --scroll-thumb: #383d47;
+    }
+
+    :root[data-theme='light'] {
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top site navigation bar */
+    .doc-bar {
+      max-width: var(--content-width);
+      margin: 0 auto 32px auto;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .doc-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--heading);
+      font-weight: 650;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+      font-size: 14px;
+    }
+
+    .doc-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .doc-links a:hover,
+    .doc-links a[aria-current="page"] {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    /* Right fixed Table of Contents */
+    .toc-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 18px 12px 32px 12px;
+      z-index: 20;
+    }
+
+    .toc-sidebar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .toc-sidebar::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+    }
+
+    .toc-sidebar::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 4px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .toc-link {
+      display: block;
+      color: var(--link);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 4px 8px;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+
+    .toc-link:hover {
+      text-decoration: underline;
+    }
+
+    .toc-link.active {
+      background: var(--toc-active-bg);
+      font-weight: 600;
+    }
+
+    .toc-link code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+      background: transparent;
+      padding: 0;
+    }
+
+    .toc-l1 {
+      padding-left: 8px;
+      font-weight: 600;
+    }
+
+    .toc-l2 {
+      padding-left: 18px;
+    }
+
+    .toc-l3 {
+      padding-left: 32px;
+    }
+
+    /* Main narrow centered content */
+    .page-main {
+      margin-right: var(--sidebar-width);
+      padding: 24px 32px 96px 32px;
+      min-height: 100vh;
+    }
+
+    .markdown-body {
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4 {
+      color: var(--heading);
+      font-weight: 600;
+      line-height: 1.25;
+      scroll-margin-top: 20px;
+    }
+
+    .markdown-body h1 {
+      font-size: 2.1em;
+      margin: 0 0 0.5em 0;
+    }
+
+    .markdown-body h2 {
+      font-size: 1.5em;
+      margin: 1.75em 0 0.65em 0;
+      padding-bottom: 0.3em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .markdown-body h3 {
+      font-size: 1.2em;
+      margin: 1.45em 0 0.5em 0;
+    }
+
+    .markdown-body p {
+      margin: 0 0 1.05em 0;
+    }
+
+    .markdown-body a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .markdown-body a:hover {
+      text-decoration: underline;
+    }
+
+    .markdown-body ul,
+    .markdown-body ol {
+      margin: 0 0 1.05em 0;
+      padding-left: 1.65em;
+    }
+
+    .markdown-body li {
+      margin: 0.4em 0;
+    }
+
+    .markdown-body li > p {
+      margin: 0 0 0.5em 0;
+    }
+
+    .markdown-body li > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 0.18em 0.4em;
+      border-radius: 5px;
+    }
+
+    .markdown-body pre {
+      background: var(--code-bg);
+      padding: 14px 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+      margin: 0 0 1.1em 0;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.85em;
+    }
+
+    .markdown-body blockquote {
+      margin: 0 0 1.1em 0;
+      padding: 0.1em 1em;
+      color: var(--text-muted);
+      border-left: 0.25em solid var(--border-strong);
+    }
+
+    .markdown-body hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 1.75em 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 0 0 1.35em 0;
+    }
+
+    .markdown-body table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .markdown-body th {
+      background: var(--code-bg);
+      font-weight: 600;
+    }
+
+    .markdown-body tbody tr:nth-child(2n) {
+      background: var(--row-alt);
+    }
+
+    /* Pitch diagrams */
+    .pitch-diagram {
+      margin: 1.5em 0;
+      padding: 18px 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .pitch-diagram-title {
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .pitch-diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pitch-diagram-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .pitch-diagram-box span {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .pitch-diagram-arrow {
+      text-align: center;
+      font-size: 13px;
+      color: var(--accent);
+      margin: 12px 0;
+    }
+
+    .pitch-diagram-faces {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pitch-diagram-faces > span {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .pitch-diagram-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pitch-diagram-pane {
+      padding: 14px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 13.5px;
+    }
+
+    .pitch-diagram-pane.accent {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pitch-diagram-pane ul {
+      margin: 8px 0 0 0;
+      padding-left: 1.25em;
+    }
+
+    .pitch-diagram-pane li {
+      margin: 0.3em 0;
+    }
+
+    @media (max-width: 640px) {
+      .pitch-diagram-grid,
+      .pitch-diagram-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer below document */
+    .doc-foot {
+      max-width: var(--content-width);
+      margin: 56px auto 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .doc-foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .doc-foot-links a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .doc-foot-links a:hover {
+      color: var(--heading);
+    }
+
+    /* Mobile TOC toggle */
+    .toc-toggle {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 30;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .toc-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 15;
+    }
+
+    @media (max-width: 960px) {
+      .toc-toggle {
+        display: inline-block;
+      }
+
+      .doc-bar {
+        padding-right: 76px;
+      }
+
+      .toc-sidebar {
+        transform: translateX(100%);
+        transition: transform 0.2s ease;
+        padding-top: 52px;
+      }
+
+      body.toc-open .toc-sidebar {
+        transform: translateX(0);
+      }
+
+      body.toc-open .toc-backdrop {
+        display: block;
+      }
+
+      .page-main {
+        margin-right: 0;
+        padding: 20px 20px 80px 20px;
+      }
+
+      .markdown-body h1,
+      .markdown-body h2,
+      .markdown-body h3,
+      .markdown-body h4 {
+        scroll-margin-top: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="toc-toggle" id="tocToggle" type="button" aria-label="Toggle table of contents">Contents</button>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+
+  <aside class="toc-sidebar" aria-label="Table of contents">
+    <nav class="toc-nav" id="tocNav">
+        <a class="toc-link toc-l1" href="#vili">Vili</a>
+        <a class="toc-link toc-l2" href="#vili-on-one-page">Vili on one page</a>
+        <a class="toc-link toc-l2" href="#why-now">Why now</a>
+        <a class="toc-link toc-l2" href="#how-a-vili-app-works">How a Vili app works</a>
+        <a class="toc-link toc-l2" href="#vili-and-vili-cloud">Vili and Vili Cloud</a>
+        <a class="toc-link toc-l2" href="#the-apps-in-development">The apps in development</a>
+        <a class="toc-link toc-l3" href="#1-the-cabinet-tackle-a-hard-issue">1. The Cabinet: tackle a hard issue</a>
+        <a class="toc-link toc-l3" href="#2-the-war-room-command-a-battle-by-voice">2. The War Room: command a battle by voice</a>
+        <a class="toc-link toc-l3" href="#3-errands-online-chores-and-scheduled-tasks">3. Errands: online chores and scheduled tasks</a>
+        <a class="toc-link toc-l3" href="#4-the-professional-persistent-rooms-for-clients">4. The Professional: persistent rooms for clients</a>
+        <a class="toc-link toc-l3" href="#5-studio-describe-an-app-and-build-it-live">5. Studio: describe an app and build it live</a>
+        <a class="toc-link toc-l2" href="#two-horizons-vili-010-and-what-follows">Two horizons: Vili 0.1.0 and what follows</a>
+        <a class="toc-link toc-l2" href="#the-road-to-launch-partnering">The road to launch &amp; partnering</a>
+        <a class="toc-link toc-l3" href="#partnering-and-early-conversations">Partnering and early conversations</a>
+    </nav>
+  </aside>
+
+  <main class="page-main">
+    <header class="doc-bar">
+      <div class="doc-bar-inner">
+        <a class="doc-brand" href="index.html" aria-label="Vili home">
+          <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="var(--accent-soft)"/>
+            <path d="M13 14 L24 35" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M35 14 L24 35" fill="none" stroke="var(--text)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="35" cy="14" r="3" fill="var(--accent)"/>
+          </svg>
+          <span>Vili</span>
+          <span class="doc-badge">Coming soon</span>
+        </a>
+        <nav class="doc-links" aria-label="Site navigation">
+          <a href="index.html">Home</a>
+          <a href="pitch.html" aria-current="page">Vision &amp; Pitch</a>
+          <a href="spec.html">0.1.0 Spec</a>
+          <a href="https://libretto-protocol.github.io/libretto/">Libretto &#8599;</a>
+        </nav>
+      </div>
+    </header>
+    <article class="markdown-body">
+<h1 id="vili">Vili</h1>
+<p><em>December 2026 · Vision &amp; Partner Pitch · Pre-release</em></p>
+<p><strong>Apps where people and AI characters act together. Open source, with no backend to write.</strong></p>
+<hr />
+<h2 id="vili-on-one-page">Vili on one page</h2>
+<p><strong>Vili</strong> is an open-source framework (Apache-2.0) for building apps in which people and AI characters talk, decide, and work together. It provides the runtime, SDK, compiler, and <code>vili</code> CLI that turn a small folder of declarations and TypeScript into a complete application — usable in a browser, in a terminal, or directly by another program.</p>
+<p>Three qualities set Vili apart:</p>
+<ul>
+<li><strong>Shared rooms where people and AI characters collaborate.</strong> One person or several share a room alongside one or more AI characters, by text or by voice, each person on their own device. Turn-taking, explicit human approvals, and full revision history are built into the runtime rather than stitched together per app.</li>
+<li><strong>Users can bring their own models and keys.</strong> App data and credentials live on the user's device. Each person configures their own ordered list of providers — API keys, OAuth providers such as OpenRouter, or a local model server on their own machine — under an explicit dollar spending cap. An app maker never has to hold a key, run a backend proxy, or front an AI bill.</li>
+<li><strong>Engineered for coding agents, operable by programs.</strong> Every Vili project follows one predictable layout specified in checkable single-sentence rules, so coding agents can build and modify apps reliably. Under the hood, every screen is exposed semantically over <a href="https://libretto-protocol.github.io/libretto/">Libretto</a>, an open UI-agnostic protocol, so the exact same app works for a human on screen, a developer in a terminal, an AI agent over MCP, and an automated test suite.</li>
+</ul>
+<p>Beside the open-source framework sits <strong>Vili Cloud</strong>, an optional commercial service layer reached only when someone chooses to sign in — offering unified model and voice credits, always-on server-hosted rooms for professionals and teams, encrypted cross-device sync, and the <strong>Studio</strong> app-building workbench.</p>
+<p><strong>Where things stand today:</strong> The foundation is specified in full in the <a href="spec.html">Vili 0.1.0 Specification</a> (14 chapters, 676 rules). <a href="https://libretto-protocol.github.io/libretto/">Libretto</a> is live as an open working draft with its reference library. Roughly 118,000 lines of existing TypeScript across the engine, SDK, servers, and flagship apps are now being brought to the <code>0.1.0</code> contract ahead of public release.</p>
+<hr />
+<h2 id="why-now">Why now</h2>
+<p>Three shifts make this the right moment for a dedicated framework:</p>
+<ol>
+<li><strong>AI characters and multi-step collaboration have become the product.</strong> A panel of advisors weighing a life decision, officers commanding flanks in a strategy game, a language tutor running weekly check-ins, or an assistant preparing external transactions all require the same underlying machinery: distinct characters across different models and voices, conversations that span weeks, structured documents with undoable revisions, sensitive actions gated on human approval, and multiple people in one room. Today, every team rebuilds that infrastructure and a custom backend from scratch.</li>
+<li><strong>Coding agents increasingly write the application.</strong> Developers and small studios now rely on coding agents to scaffold, iterate on, and test software. Coding agents perform best when a framework enforces clear conventions, concise declarations, deterministic headless testing, and an unambiguous specification — and struggle when asked to glue together ad-hoc UI state, multiplayer sync, auth, and model orchestration. Vili is designed from the ground up for that workflow.</li>
+<li><strong>Model payment is unbundling from the app maker.</strong> Users can now fund their own inference directly through unified model routers like OpenRouter, direct provider keys and OAuth flows, local open-weight models on personal hardware, and emerging portable AI plans. When users bring their own model access, independent developers and open-source apps no longer have to become token resellers just to ship software.</li>
+</ol>
+<p>Existing tools leave a clear gap between two worlds. <strong>Agent frameworks</strong> orchestrate server-side pipelines and tool loops, but do not give people shared client-side rooms, durable revisioned state, or multi-device UX. <strong>Sync frameworks</strong> replicate data across devices, but have no concept of AI characters, conversation flows, voice, or human-in-the-loop write reconciliation. Vili brings both halves together in one coherent model.</p>
+<hr />
+<h2 id="how-a-vili-app-works">How a Vili app works</h2>
+<p>A Vili app is a single self-contained project: YAML declarations, Markdown prompts and personas, and ordinary TypeScript or JavaScript modules. Nothing of Vili stands outside an app as a mandatory platform host; <code>vili build</code> compiles standalone Node (<code>dist/app.mjs</code>) and static web (<code>dist/web/</code>) bundles that run anywhere.</p>
+<div class="pitch-diagram">
+  <div class="pitch-diagram-title">Anatomy of a Vili app</div>
+  <div class="pitch-diagram-grid">
+    <div class="pitch-diagram-box">
+      <strong>Topics &amp; Fields</strong>
+      <span>Typed structured data with built-in revision history and E2EE room sharing</span>
+    </div>
+    <div class="pitch-diagram-box">
+      <strong>Actors &amp; Flows</strong>
+      <span>Model- or code-driven characters in programmable multi-turn conversations</span>
+    </div>
+    <div class="pitch-diagram-box">
+      <strong>Ops, Adapters &amp; Approvals</strong>
+      <span>OAuth/key service calls gated by human approval and crash-safe reconciliation</span>
+    </div>
+  </div>
+  <div class="pitch-diagram-arrow">↓ exposed semantically as state &amp; actions over <strong>Libretto</strong> ↓</div>
+  <div class="pitch-diagram-faces">
+    <span>Browser (<code>dist/web/</code>)</span>
+    <span>Terminal (TUI &amp; CLI)</span>
+    <span>AI Agents (MCP)</span>
+    <span>Headless Tests (<code>startDrive</code>)</span>
+  </div>
+</div>
+<p>What every author gets out of the box without writing backend infrastructure:</p>
+<ul>
+<li><strong>Programmable multi-character conversations.</strong> A conversation can include one person or several alongside multiple AI <em>actors</em>. Each actor is defined by a model and persona (with its own voice), by custom TypeScript code, or by both. Plain code defines the <em>flow</em> — a 1-on-1 chat, a group room, a moderated blind panel, a multi-round scored debate, or an AI game master running a table.</li>
+<li><strong>Explicit approvals and crash-safe external actions.</strong> Every change to shared state or external APIs flows through typed <em>operations</em> and declared <em>service adapters</em> (supporting API keys, HMAC signing, and PKCE/Device OAuth). Operations that modify important state or external services pause for explicit human approval, journal outbound writes before execution, and reconcile uncertain outcomes if a connection drops mid-flight.</li>
+<li><strong>Structured data with revision history.</strong> App data lives in <em>topics</em> whose fields are validated against schemas and automatically versioned, letting people inspect past states and roll back changes across weeks of work.</li>
+<li><strong>Together, encrypted end to end.</strong> Any topic enabled for sharing generates a self-contained invitation token. Guests join from their own devices with zero account signup and zero model cost; traffic between devices is encrypted end to end over a stateless WebSocket room relay.</li>
+<li><strong>Spoken turns and read-aloud.</strong> People can speak instead of typing and hear each character reply in a distinct voice, metered and routed through the exact same provider list as text models.</li>
+<li><strong>One scene, every face — via <a href="https://libretto-protocol.github.io/libretto/">Libretto</a>.</strong> Scenes return semantic containers of data, conversations, approvals, and actions rather than locking logic inside DOM components. The same compiled app renders in a browser, runs interactively in a terminal, connects to external agents over the Model Context Protocol (MCP), and runs deterministic multi-user tests without browser automation.</li>
+<li><strong>Device-local profiles, user-chosen providers, and private prompts.</strong> Data stays in browser <code>IndexedDB</code> or local plain-file folders (<code>VILI_DATA</code>). Users order their preferred providers (OpenRouter, OpenAI, Anthropic, Google, Deepgram, ElevenLabs, local Ollama/vLLM servers, or any Vili server) under a dollar spending cap. When an author wants to keep proprietary prompts closed, declaring <code>privatePrompts</code> strips prompt text at build time so a designated provider fills it in transit.</li>
+</ul>
+<hr />
+<h2 id="vili-and-vili-cloud">Vili and Vili Cloud</h2>
+<p>Every application is built on <strong>Vili</strong>. <strong>Vili Cloud</strong> is an optional service layer beside it, reached only when a user or professional signs in.</p>
+<div class="pitch-diagram">
+  <div class="pitch-diagram-title">Clean separation between open framework and managed cloud</div>
+  <div class="pitch-diagram-split">
+    <div class="pitch-diagram-pane">
+      <strong>Vili · Open-Source Framework (Apache-2.0)</strong>
+      <ul>
+        <li>Engine, TypeScript SDK, compiler, and <code>vili</code> CLI</li>
+        <li>Full public specification and conformance suite</li>
+        <li>Standalone browser, Node, terminal, and MCP builds</li>
+        <li>Self-hostable E2EE room relay &amp; prompt server (<code>vili serve</code>)</li>
+        <li>Reference apps, local BYOK/OAuth profiles, zero lock-in</li>
+      </ul>
+    </div>
+    <div class="pitch-diagram-pane accent">
+      <strong>Vili Cloud · Optional Managed Services</strong>
+      <ul>
+        <li>One account with unified model and voice credits</li>
+        <li>Always-on server-hosted rooms, visitor doors &amp; scheduled runs</li>
+        <li>End-to-end encrypted cross-device sync &amp; push notifications</li>
+        <li>Managed app hosting and private-prompt serving</li>
+        <li><strong>Studio</strong> conversational workbench in the browser</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p>Three architectural rules keep this boundary honest:</p>
+<ol>
+<li><strong>One-way dependency.</strong> Vili Cloud consumes Vili as a standard package; Vili itself contains zero hard-coded dependency on Vili Cloud, and anyone can self-host compatible provider and room servers.</li>
+<li><strong>Relays read nothing.</strong> Traffic sent through room, push, or sync relays is sealed on the user's device. The sole exception — an always-on room explicitly hosted on a server so it can run while everyone is offline — discloses clearly to every participant that the host server runs the room.</li>
+<li><strong>Guests never need an account.</strong> Inviting a partner, friend, or client into a shared room works through a link alone.</li>
+</ol>
+<p>This split also defines a clean, sustainable commercial model without taxing open-source adoption: the framework stays permanently free and open, while Vili Cloud earns through services that genuinely require always-on infrastructure or pooled billing — led by monthly hosted rooms for independent professionals and teams, alongside optional model/voice credits and Studio hosting.</p>
+<hr />
+<h2 id="the-apps-in-development">The apps in development</h2>
+<p>Five applications are being developed alongside Vili — both as standalone products and as living proof of the range of software the framework makes straightforward.</p>
+<h3 id="1-the-cabinet-tackle-a-hard-issue">1. The Cabinet: tackle a hard issue</h3>
+<p>A person brings a real, consequential problem from work or life — a career crossroads, a co-founder dispute, a financial decision, a move. <strong>Keeper</strong>, the moderator, maintains a living Markdown brief and a dated action plan. When another perspective helps, Keeper convenes relevant voices from a <strong>cabinet of 43 specialized AI consultants</strong> running across different model makers, who answer independently so genuine disagreements surface clearly instead of collapsing into a bland average.</p>
+<p>Nothing enters the issue's record without the person's explicit approval, and every change is saved as an undoable revision. Because hard decisions unfold over weeks rather than a single chat, Keeper follows up on expected outcomes versus what actually happened — and when an issue belongs to two people, both join the same room from their own devices.</p>
+<p><em>Status: Alpha in development · Dedicated website coming soon.</em></p>
+<h3 id="2-the-war-room-command-a-battle-by-voice">2. The War Room: command a battle by voice</h3>
+<p>A real-time strategy game fought across a map of regions, roads, and river crossings, where orders are spoken in plain words to AI officers and the fog of war is read through their field reports.</p>
+<p>Players command at whatever altitude they choose: direct unit movements, spoken tactical orders, or standing instructions to officers who assess threats, debate options, and propose counter-moves. Two players face each other from their own devices via an invitation link while spectators watch, and completed matches can be replayed from their recordings. <em>The War Room</em> serves as our flagship technical showcase for developers — combining real-time simulation, multi-actor seats, voice, and multiplayer in a single Vili project.</p>
+<p><em>Status: Alpha in development · Dedicated website coming soon.</em></p>
+<h3 id="3-errands-online-chores-and-scheduled-tasks">3. Errands: online chores and scheduled tasks</h3>
+<p><em>Errands</em> connects to outside services and websites on a person's behalf, presents a concrete plan of what it intends to do, and executes writes only after explicit human approval — never ordering, paying, or mutating external state silently.</p>
+<p>Paired with server-hosted runs, <em>Errands</em> also demonstrates bounded background work while the user is away: scanning housing listings against personal criteria, watching market movements, or compiling job shortlists on a recurring schedule under strict per-run and daily dollar caps, concluding in an interactive report. We build <em>Errands</em> as an open reference architecture so developers can see how trustworthy agentic workflows fit natively on Vili.</p>
+<p><em>Status: Reference app in development.</em></p>
+<h3 id="4-the-professional-persistent-rooms-for-clients">4. The Professional: persistent rooms for clients</h3>
+<p>Built for independent professionals — language tutors, trainers, coaches, and advisors — <em>The Professional</em> adapts to a practitioner's own methodology through data rather than custom code. It combines three connected spaces:</p>
+<ul>
+<li><strong>A visitor front door</strong> embeddable on the professional's own website to answer prospective clients' questions and capture inquiries.</li>
+<li><strong>A persistent client room</strong> for each student or client between live sessions, where practice, feedback, and proposed updates to the client's plan wait for the professional's approval.</li>
+<li><strong>Scheduled check-ins and prep runs</strong> that keep momentum between meetings under predictable cost caps.</li>
+</ul>
+<p>Because client rooms and website doors must stay awake when the practitioner's laptop is closed, <em>The Professional</em> builds directly on server-hosted rooms — making it the natural first commercial flagship on Vili Cloud, starting with a hands-on pilot among adult language teachers.</p>
+<p><em>Status: In design (builds on post-0.1.0 server-hosted rooms).</em></p>
+<h3 id="5-studio-describe-an-app-and-build-it-live">5. Studio: describe an app and build it live</h3>
+<p>In <em>Studio</em>, anyone can describe an application in plain words, try it live beside the conversation as it takes shape, and accept or discard each iteration as a clean diff. Developers can connect Studio directly to a Git repository and work interchangeably between Studio in the browser and their own local editor and coding agent.</p>
+<p>Every project created in Studio is a standard, portable Vili app — runnable locally with <code>vili dev</code>, compilable to standalone bundles, or hostable with one click on Vili Cloud.</p>
+<p><em>Status: In development.</em></p>
+<hr />
+<h2 id="two-horizons-vili-010-and-what-follows">Two horizons: Vili 0.1.0 and what follows</h2>
+<p>To ship a rock-solid foundation without ambiguity, we separated Vili's immediate open-source contract (<code>0.1.0</code>) from the server-hosted and cloud extensions that layer on top of it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Horizon</th>
+<th>Scope &amp; deliverables</th>
+<th>Current status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Vili 0.1.0</strong><br><em>(Open-source core)</em></td>
+<td><strong>14 chapters, 676 checkable rules</strong> (<a href="spec.html">Read the Spec</a>): standalone Node (<code>dist/app.mjs</code>) &amp; static web (<code>dist/web/</code>) builds over <a href="https://libretto-protocol.github.io/libretto/">Libretto</a>; topics &amp; revision history; multi-actor conversations &amp; programmable flows; model- and code-driven actors; operations, OAuth/key service adapters, approvals &amp; crash-safe write reconciliation; E2EE shared rooms via invitation tokens; spoken turns &amp; read-aloud; unified local profile <code>providers</code> with spending caps &amp; <code>privatePrompts</code>; deterministic headless testing (<code>startDrive</code>).</td>
+<td><strong>Spec complete.</strong> <a href="https://libretto-protocol.github.io/libretto/">Libretto</a> working draft published. ~118k lines of pre-<code>0.1.0</code> TypeScript are being ported and simplified chapter by chapter to the <code>0.1.0</code> contract, followed by rule-keyed conformance tests and the Coding Agent Guide.</td>
+</tr>
+<tr>
+<td><strong>2. Next Horizons &amp; Vili Cloud</strong><br><em>(Managed &amp; real-time extensions)</em></td>
+<td><strong>Always-on server-hosted rooms</strong>, embeddable visitor front doors, and scheduled background runs (<em>The Professional</em>, <em>Errands</em>); <strong>real-time stepped worlds</strong> and custom visual canvases (<em>The War Room</em>); <strong>mobile push reminders &amp; incoming phone-style voice calls</strong> (building on our Android call prototype); and <strong>Vili Cloud</strong> (unified credits, card payments, hosted rooms, encrypted sync, and <em>Studio</em>).</td>
+<td>Early server, router, credit ledger, and Android call prototypes exist; full rollout follows the <code>0.1.0</code> core and conformance pass.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="the-road-to-launch-partnering">The road to launch &amp; partnering</h2>
+<p>We are preparing for a single, focused public launch once the codebase matches the <code>0.1.0</code> specification, the Coding Agent Guide is verified, and flagship demos of <em>The Cabinet</em> and <em>The War Room</em> are ready to try end to end.</p>
+<p><strong>How developers meet Vili:</strong></p>
+<ol>
+<li><strong>Inside their coding agent first</strong> — through a concise Authoring Guide distilled directly from the spec, starter templates (<code>vili new</code>), agent skills/plugins, and machine-readable Libretto/MCP bindings.</li>
+<li><strong>Private early-builder trial</strong> — five to ten invited developers building real apps from the guide alone to pressure-test ergonomics before public release.</li>
+<li><strong>Public open-source release</strong> — opening the Vili repository under Apache-2.0 alongside live playable showcases of <em>The War Room</em> and <em>The Cabinet</em>, short unedited build walkthroughs, GitHub Discussions, and Discord.</li>
+</ol>
+<h3 id="partnering-and-early-conversations">Partnering and early conversations</h3>
+<p>Vili is currently pre-release and privately developed while we bring the runtime to the <code>0.1.0</code> specification. Ahead of launch, we are glad to connect with:</p>
+<ul>
+<li><strong>Prospective co-builders and technical or product partners</strong> drawn to open-source developer tools, multi-character AI systems, and human-in-the-loop software.</li>
+<li><strong>Early developers and small studios</strong> building character-driven, collaborative, or agent-operable apps with coding agents who would like to try the early preview and authoring guide.</li>
+<li><strong>Educators, tutors, and coaches</strong> interested in piloting persistent client rooms with <em>The Professional</em>.</li>
+</ul>
+<p>Reach out at <strong><a href="mailto:info@vili.pub">info@vili.pub</a></strong>.</p>
+
+    </article>
+    <footer class="doc-foot">
+      <span>Vili · Coming soon</span>
+      <nav class="doc-foot-links" aria-label="Footer links">
+        <a href="index.html">Vili home</a>
+        <a href="pitch.html">Vision &amp; Pitch</a>
+        <a href="spec.html">0.1.0 Spec</a>
+        <a href="https://libretto-protocol.github.io/libretto/">Libretto</a>
+        <a href="mailto:info@vili.pub">info@vili.pub</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById("tocToggle");
+      const backdrop = document.getElementById("tocBackdrop");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const headings = tocLinks
+        .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+        .filter(Boolean);
+
+      function closeToc() {
+        document.body.classList.remove("toc-open");
+      }
+
+      toggle.addEventListener("click", () => {
+        document.body.classList.toggle("toc-open");
+      });
+      backdrop.addEventListener("click", closeToc);
+      tocLinks.forEach((link) => link.addEventListener("click", closeToc));
+
+      let activeId = null;
+      const linkById = new Map(
+        tocLinks.map((link) => [link.getAttribute("href").slice(1), link])
+      );
+
+      function updateActive() {
+        const scrollPos = window.scrollY + 90;
+        let current = headings[0];
+        for (const h of headings) {
+          if (h.offsetTop <= scrollPos) {
+            current = h;
+          } else {
+            break;
+          }
+        }
+        if (current && current.id !== activeId) {
+          if (activeId && linkById.has(activeId)) {
+            linkById.get(activeId).classList.remove("active");
+          }
+          activeId = current.id;
+          const activeLink = linkById.get(activeId);
+          if (activeLink) {
+            activeLink.classList.add("active");
+            activeLink.scrollIntoView({ block: "nearest" });
+          }
+        }
+      }
+
+      window.addEventListener("scroll", updateActive, { passive: true });
+      updateActive();
+    })();
+  </script>
+</body>
+</html>
