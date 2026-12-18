@@ -1,5 +1,7 @@
 # The Vili spec
 
+Vili apps will blow your mind. Coming soon. Stay tuned.
+
 ## What Vili is
 
 **Vili** is an open-source framework for building apps where
