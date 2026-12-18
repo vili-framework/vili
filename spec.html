@@ -458,9 +458,55 @@
       margin: 0.3em 0;
     }
 
+    /* App preview screenshots in Pitch */
+    .pitch-shots {
+      display: grid;
+      gap: 12px;
+      margin: 1.25em 0;
+    }
+
+    .pitch-shots.phones {
+      grid-template-columns: repeat(2, minmax(0, 190px));
+    }
+
+    .pitch-shots.screens {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .markdown-body a.pitch-shot {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .markdown-body a.pitch-shot:hover {
+      border-color: var(--accent);
+      color: var(--heading);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .pitch-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
     @media (max-width: 640px) {
       .pitch-diagram-grid,
-      .pitch-diagram-split {
+      .pitch-diagram-split,
+      .pitch-shots.screens {
         grid-template-columns: 1fr;
       }
     }
@@ -6664,6 +6710,8 @@ and during <code>/rooms</code> join, rejecting drives from other series.</p>
         <a href="index.html">Vili home</a>
         <a href="pitch.html">Vision &amp; Pitch</a>
         <a href="spec.html">0.1.0 Spec</a>
+        <a href="https://gwn.github.io/the-cabinet/">The Cabinet</a>
+        <a href="https://gwn.github.io/the-marshal/">The War Room</a>
         <a href="https://libretto-protocol.github.io/libretto/">Libretto</a>
         <a href="mailto:info@vili.pub">info@vili.pub</a>
       </nav>

@@ -121,19 +121,41 @@ Five applications are being developed alongside Vili — both as standalone prod
 
 ### 1. The Cabinet: tackle a hard issue
 
-A person brings a real, consequential problem from work or life — a career crossroads, a co-founder dispute, a financial decision, a move. **Keeper**, the moderator, maintains a living Markdown brief and a dated action plan. When another perspective helps, Keeper convenes relevant voices from a **cabinet of 43 specialized AI consultants** running across different model makers, who answer independently so genuine disagreements surface clearly instead of collapsing into a bland average.
+A person brings a real, consequential problem from work or life — a career crossroads, a co-founder dispute, a financial decision, a move — or starts with an opinionated life check-up when nothing has been named yet. **Keeper**, the moderator, maintains a living Markdown brief and a dated action plan. When another perspective helps, Keeper convenes relevant lenses from **43 specialized AI consultants** who answer blind on two models by default, or stages a multi-voice debate. Where voices split, Keeper neither picks nor averages: it hands the disagreement back *by kind* — a missing fact to find out, a prediction to test on a set date, or a value call that belongs to the user.
 
-Nothing enters the issue's record without the person's explicit approval, and every change is saved as an undoable revision. Because hard decisions unfold over weeks rather than a single chat, Keeper follows up on expected outcomes versus what actually happened — and when an issue belongs to two people, both join the same room from their own devices.
+Nothing enters the issue's record without explicit approval, and every change is saved on the user's device as an undoable revision. People can write or speak in the language they think in while keeping a clean record, receive scheduled phone-style check-in calls comparing expected outcomes against what actually happened, and invite up to two other people into an end-to-end encrypted shared issue where every change requires everyone's yes.
 
-*Status: Alpha in development · Dedicated website coming soon.*
+<div class="pitch-shots phones">
+  <a class="pitch-shot" href="https://gwn.github.io/the-cabinet/#consultants">
+    <img src="img/cabinet-consultants.webp" alt="Keeper calling in The Treasurer and The Gardener independently on a lease-or-move issue" width="640" height="1247" loading="lazy">
+    <span>Blind consultant panel across distinct stances</span>
+  </a>
+  <a class="pitch-shot" href="https://gwn.github.io/the-cabinet/#how">
+    <img src="img/cabinet-suggestion.webp" alt="Keeper proposing dated action updates with Yes, No, and Discuss approval buttons" width="640" height="1247" loading="lazy">
+    <span>Approval-gated actions with dates &amp; expected outcomes</span>
+  </a>
+</div>
+
+*Status: Alpha in development · **[Visit The Cabinet website ↗](https://gwn.github.io/the-cabinet/)** ([Manifesto](https://gwn.github.io/the-cabinet/manifesto.html))*
 
 ### 2. The War Room: command a battle by voice
 
-A real-time strategy game fought across a map of regions, roads, and river crossings, where orders are spoken in plain words to AI officers and the fog of war is read through their field reports.
+A real-time strategy game fought across painted regions, six-resource supply lines, and river crossings where judgment beats speed. Every gesture, spoken line, conditional rule, and officer proposal compiles into the same deterministic order cards across **four command altitudes**: direct mouse-and-key tactics, zero-cost offline browser voice, reusable `.wrp` standing doctrine and playbooks, and AI officers with distinct temperaments (*The Marshal*, *Ironside*, *Daredevil*, *Hawkeye*, *Shadow*, *Provost*) woken only when real judgment or pushback is needed.
 
-Players command at whatever altitude they choose: direct unit movements, spoken tactical orders, or standing instructions to officers who assess threats, debate options, and propose counter-moves. Two players face each other from their own devices via an invitation link while spectators watch, and completed matches can be replayed from their recordings. *The War Room* serves as our flagship technical showcase for developers — combining real-time simulation, multi-actor seats, voice, and multiplayer in a single Vili project.
+Whenever a commander's force clashes at a bridge, hill, or walled town, the player can drop directly onto the battlefield in first person inside an embedded WebAssembly port of **UZDoom** — fighting in a custom WAD generated on the spot from that land's geography and unit hit points while casualties feed back into the campaign war every second. Supports 15–30 minute solo, co-op, and PvP rooms, bit-for-bit deterministic replays, and scenarios ranging from procedural maps to historical re-enactments such as *Vienna, 1683*.
 
-*Status: Alpha in development · Dedicated website coming soon.*
+<div class="pitch-shots screens">
+  <a class="pitch-shot" href="https://gwn.github.io/the-marshal/">
+    <img src="img/war-room-battle.webp" alt="Campaign map clash at Lyme Bridge in The War Room" width="1280" height="800" loading="lazy">
+    <span>Strategic map &amp; tactical bridge clash</span>
+  </a>
+  <a class="pitch-shot" href="https://gwn.github.io/the-marshal/#battlefield">
+    <img src="img/war-room-doom.webp" alt="First-person battle at Lyme Bridge running on UZDoom inside The War Room" width="1280" height="800" loading="lazy">
+    <span>Same clash fought in first person (UZDoom)</span>
+  </a>
+</div>
+
+*Status: Alpha in development · **[Visit The War Room website ↗](https://gwn.github.io/the-marshal/)***
 
 ### 3. Errands: online chores and scheduled tasks
 
@@ -184,7 +206,7 @@ We are preparing for a single, focused public launch once the codebase matches t
 
 1. **Inside their coding agent first** — through a concise Authoring Guide distilled directly from the spec, starter templates (`vili new`), agent skills/plugins, and machine-readable Libretto/MCP bindings.
 2. **Private early-builder trial** — five to ten invited developers building real apps from the guide alone to pressure-test ergonomics before public release.
-3. **Public open-source release** — opening the Vili repository under Apache-2.0 alongside live playable showcases of *The War Room* and *The Cabinet*, short unedited build walkthroughs, GitHub Discussions, and Discord.
+3. **Public open-source release** — opening the Vili repository under Apache-2.0 alongside live playable showcases of [*The War Room*](https://gwn.github.io/the-marshal/) and [*The Cabinet*](https://gwn.github.io/the-cabinet/), short unedited build walkthroughs, GitHub Discussions, and Discord.
 
 ### Partnering and early conversations
 

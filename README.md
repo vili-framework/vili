@@ -10,6 +10,8 @@
 
 - **[Vision & Partner Pitch](pitch.md)** — Why we are building Vili, how a Vili app works, how the open-source framework pairs with optional **Vili Cloud** services, the five apps in development (*The Cabinet*, *The War Room*, *Errands*, *The Professional*, *Studio*), and the two-step roadmap to launch.
 - **[The Vili 0.1.0 Specification](spec.md)** — The complete public contract of Vili 0.1.0 (14 chapters, 676 atomic single-sentence rules).
+- **[The Cabinet](https://gwn.github.io/the-cabinet/)** — Flagship app preview: private AI counsel with 43 blind multi-model consultants, approval-gated revisions, scheduled check-in calls, and shared E2EE rooms.
+- **[The War Room](https://gwn.github.io/the-marshal/)** — Flagship technical showcase: real-time strategy commanded by voice, `.wrp` standing doctrine, temperament-driven AI officers, and first-person UZDoom battles.
 - **[Libretto Protocol](https://libretto-protocol.github.io/libretto/)** — The open, UI-agnostic scene protocol (working draft and reference library) that lets every Vili app run across browsers, terminals, HTTP, and MCP.
 
 ## Contact

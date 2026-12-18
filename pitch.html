@@ -458,9 +458,55 @@
       margin: 0.3em 0;
     }
 
+    /* App preview screenshots in Pitch */
+    .pitch-shots {
+      display: grid;
+      gap: 12px;
+      margin: 1.25em 0;
+    }
+
+    .pitch-shots.phones {
+      grid-template-columns: repeat(2, minmax(0, 190px));
+    }
+
+    .pitch-shots.screens {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .markdown-body a.pitch-shot {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .markdown-body a.pitch-shot:hover {
+      border-color: var(--accent);
+      color: var(--heading);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .pitch-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
     @media (max-width: 640px) {
       .pitch-diagram-grid,
-      .pitch-diagram-split {
+      .pitch-diagram-split,
+      .pitch-shots.screens {
         grid-template-columns: 1fr;
       }
     }
@@ -704,13 +750,33 @@
 <h2 id="the-apps-in-development">The apps in development</h2>
 <p>Five applications are being developed alongside Vili — both as standalone products and as living proof of the range of software the framework makes straightforward.</p>
 <h3 id="1-the-cabinet-tackle-a-hard-issue">1. The Cabinet: tackle a hard issue</h3>
-<p>A person brings a real, consequential problem from work or life — a career crossroads, a co-founder dispute, a financial decision, a move. <strong>Keeper</strong>, the moderator, maintains a living Markdown brief and a dated action plan. When another perspective helps, Keeper convenes relevant voices from a <strong>cabinet of 43 specialized AI consultants</strong> running across different model makers, who answer independently so genuine disagreements surface clearly instead of collapsing into a bland average.</p>
-<p>Nothing enters the issue's record without the person's explicit approval, and every change is saved as an undoable revision. Because hard decisions unfold over weeks rather than a single chat, Keeper follows up on expected outcomes versus what actually happened — and when an issue belongs to two people, both join the same room from their own devices.</p>
-<p><em>Status: Alpha in development · Dedicated website coming soon.</em></p>
+<p>A person brings a real, consequential problem from work or life — a career crossroads, a co-founder dispute, a financial decision, a move — or starts with an opinionated life check-up when nothing has been named yet. <strong>Keeper</strong>, the moderator, maintains a living Markdown brief and a dated action plan. When another perspective helps, Keeper convenes relevant lenses from <strong>43 specialized AI consultants</strong> who answer blind on two models by default, or stages a multi-voice debate. Where voices split, Keeper neither picks nor averages: it hands the disagreement back <em>by kind</em> — a missing fact to find out, a prediction to test on a set date, or a value call that belongs to the user.</p>
+<p>Nothing enters the issue's record without explicit approval, and every change is saved on the user's device as an undoable revision. People can write or speak in the language they think in while keeping a clean record, receive scheduled phone-style check-in calls comparing expected outcomes against what actually happened, and invite up to two other people into an end-to-end encrypted shared issue where every change requires everyone's yes.</p>
+<div class="pitch-shots phones">
+  <a class="pitch-shot" href="https://gwn.github.io/the-cabinet/#consultants">
+    <img src="img/cabinet-consultants.webp" alt="Keeper calling in The Treasurer and The Gardener independently on a lease-or-move issue" width="640" height="1247" loading="lazy">
+    <span>Blind consultant panel across distinct stances</span>
+  </a>
+  <a class="pitch-shot" href="https://gwn.github.io/the-cabinet/#how">
+    <img src="img/cabinet-suggestion.webp" alt="Keeper proposing dated action updates with Yes, No, and Discuss approval buttons" width="640" height="1247" loading="lazy">
+    <span>Approval-gated actions with dates &amp; expected outcomes</span>
+  </a>
+</div>
+<p><em>Status: Alpha in development · <strong><a href="https://gwn.github.io/the-cabinet/">Visit The Cabinet website ↗</a></strong> (<a href="https://gwn.github.io/the-cabinet/manifesto.html">Manifesto</a>)</em></p>
 <h3 id="2-the-war-room-command-a-battle-by-voice">2. The War Room: command a battle by voice</h3>
-<p>A real-time strategy game fought across a map of regions, roads, and river crossings, where orders are spoken in plain words to AI officers and the fog of war is read through their field reports.</p>
-<p>Players command at whatever altitude they choose: direct unit movements, spoken tactical orders, or standing instructions to officers who assess threats, debate options, and propose counter-moves. Two players face each other from their own devices via an invitation link while spectators watch, and completed matches can be replayed from their recordings. <em>The War Room</em> serves as our flagship technical showcase for developers — combining real-time simulation, multi-actor seats, voice, and multiplayer in a single Vili project.</p>
-<p><em>Status: Alpha in development · Dedicated website coming soon.</em></p>
+<p>A real-time strategy game fought across painted regions, six-resource supply lines, and river crossings where judgment beats speed. Every gesture, spoken line, conditional rule, and officer proposal compiles into the same deterministic order cards across <strong>four command altitudes</strong>: direct mouse-and-key tactics, zero-cost offline browser voice, reusable <code>.wrp</code> standing doctrine and playbooks, and AI officers with distinct temperaments (<em>The Marshal</em>, <em>Ironside</em>, <em>Daredevil</em>, <em>Hawkeye</em>, <em>Shadow</em>, <em>Provost</em>) woken only when real judgment or pushback is needed.</p>
+<p>Whenever a commander's force clashes at a bridge, hill, or walled town, the player can drop directly onto the battlefield in first person inside an embedded WebAssembly port of <strong>UZDoom</strong> — fighting in a custom WAD generated on the spot from that land's geography and unit hit points while casualties feed back into the campaign war every second. Supports 15–30 minute solo, co-op, and PvP rooms, bit-for-bit deterministic replays, and scenarios ranging from procedural maps to historical re-enactments such as <em>Vienna, 1683</em>.</p>
+<div class="pitch-shots screens">
+  <a class="pitch-shot" href="https://gwn.github.io/the-marshal/">
+    <img src="img/war-room-battle.webp" alt="Campaign map clash at Lyme Bridge in The War Room" width="1280" height="800" loading="lazy">
+    <span>Strategic map &amp; tactical bridge clash</span>
+  </a>
+  <a class="pitch-shot" href="https://gwn.github.io/the-marshal/#battlefield">
+    <img src="img/war-room-doom.webp" alt="First-person battle at Lyme Bridge running on UZDoom inside The War Room" width="1280" height="800" loading="lazy">
+    <span>Same clash fought in first person (UZDoom)</span>
+  </a>
+</div>
+<p><em>Status: Alpha in development · <strong><a href="https://gwn.github.io/the-marshal/">Visit The War Room website ↗</a></strong></em></p>
 <h3 id="3-errands-online-chores-and-scheduled-tasks">3. Errands: online chores and scheduled tasks</h3>
 <p><em>Errands</em> handles everyday online tasks across websites and external services on a person's behalf — ordering food or groceries, booking appointments or travel, comparing products, or completing routine forms. It presents a clear plan of what it intends to do and executes writes only after explicit human approval, never ordering, booking, or paying silently.</p>
 <p>Paired with server-hosted runs, <em>Errands</em> also runs recurring tasks on a schedule while the user is away: conducting market and price research, searching and filtering job openings worth applying to, scanning apartment or home listings against personal criteria, or watching availability and restocks under strict per-run and daily dollar caps — concluding in an interactive report you can ask follow-up questions about. We build <em>Errands</em> as an open reference architecture so developers can see how trustworthy agentic workflows fit natively on Vili.</p>
@@ -759,7 +825,7 @@
 <ol>
 <li><strong>Inside their coding agent first</strong> — through a concise Authoring Guide distilled directly from the spec, starter templates (<code>vili new</code>), agent skills/plugins, and machine-readable Libretto/MCP bindings.</li>
 <li><strong>Private early-builder trial</strong> — five to ten invited developers building real apps from the guide alone to pressure-test ergonomics before public release.</li>
-<li><strong>Public open-source release</strong> — opening the Vili repository under Apache-2.0 alongside live playable showcases of <em>The War Room</em> and <em>The Cabinet</em>, short unedited build walkthroughs, GitHub Discussions, and Discord.</li>
+<li><strong>Public open-source release</strong> — opening the Vili repository under Apache-2.0 alongside live playable showcases of <a href="https://gwn.github.io/the-marshal/"><em>The War Room</em></a> and <a href="https://gwn.github.io/the-cabinet/"><em>The Cabinet</em></a>, short unedited build walkthroughs, GitHub Discussions, and Discord.</li>
 </ol>
 <h3 id="partnering-and-early-conversations">Partnering and early conversations</h3>
 <p>Vili is currently pre-release and privately developed while we bring the runtime to the <code>0.1.0</code> specification. Ahead of launch, we are glad to connect with:</p>
@@ -777,6 +843,8 @@
         <a href="index.html">Vili home</a>
         <a href="pitch.html">Vision &amp; Pitch</a>
         <a href="spec.html">0.1.0 Spec</a>
+        <a href="https://gwn.github.io/the-cabinet/">The Cabinet</a>
+        <a href="https://gwn.github.io/the-marshal/">The War Room</a>
         <a href="https://libretto-protocol.github.io/libretto/">Libretto</a>
         <a href="mailto:info@vili.pub">info@vili.pub</a>
       </nav>
